@@ -264,6 +264,85 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
 }
 .shahadah{overflow-x:clip}
 @media(max-width:900px){.nav-links{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;overscroll-behavior:contain}}
+.verse{background:#fff}
+/* ── hero: section index + texture ── */
+.page-hero{background:
+  repeating-linear-gradient(45deg,rgba(10,74,74,.04) 0 1px,transparent 1px 30px),
+  repeating-linear-gradient(-45deg,rgba(10,74,74,.04) 0 1px,transparent 1px 30px),
+  radial-gradient(ellipse 80% 90% at 50% 0%,rgba(10,74,74,.2) 0%,transparent 65%),
+  linear-gradient(180deg,#FDFBF6,var(--bg))}
+.hero-inner{padding-bottom:2.75rem}
+.hero-index{max-width:1640px;margin:0 auto;padding:0 clamp(1.5rem,4vw,4.5rem) 3.5rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;text-align:left}
+.hero-index a{display:flex;flex-direction:column;gap:.55rem;padding:1.4rem 1.3rem 1.25rem;background:#fff;border:1px solid var(--border);border-top:3px solid var(--teal);text-decoration:none;color:var(--ink);box-shadow:0 10px 30px -20px rgba(10,74,74,.35);transition:transform .25s,box-shadow .25s,border-color .25s}
+.hero-index a:hover{transform:translateY(-4px);border-top-color:var(--gold-lt);box-shadow:0 18px 36px -20px rgba(10,74,74,.45);color:var(--ink)}
+.hero-index span{font-family:'EB Garamond',serif;font-size:1.5rem;line-height:1;color:var(--gold)}
+.hero-index b{font-family:'EB Garamond',serif;font-weight:500;font-size:clamp(1.15rem,1.5vw,1.5rem);line-height:1.2;flex:1;text-wrap:balance}
+.hero-index i{font-style:normal;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--teal)}
+.hero-index i::after{content:" ↓"}
+.hero-index a.hi-special{background:var(--teal);border-color:var(--teal);border-top-color:var(--gold-vlt);color:#fff}
+.hero-index a.hi-special:hover{color:#fff;background:var(--teal-lt)}
+.hero-index a.hi-special span,.hero-index a.hi-special i{color:var(--gold-vlt)}
+@media(max-width:1100px){.hero-index{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.hero-index{display:none}}
+/* hero index: one compact row, edges aligned with the content below */
+.hero-index{max-width:none;margin:0 calc((100% - min(1640px,100% + 3rem))/2);grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem;padding-bottom:3rem}
+.hero-index a{flex-direction:row;align-items:baseline;gap:.7rem;padding:1.05rem 1.1rem}
+.hero-index span{font-size:1.15rem}
+.hero-index b{font-size:clamp(1rem,1.35vw,1.4rem)}
+.hero-index i{display:none}
+@media(max-width:1100px){.hero-index{grid-template-columns:repeat(5,minmax(0,1fr))}.hero-index a{flex-direction:column;gap:.35rem;padding:.9rem .85rem}}
+@media(max-width:900px){.hero-index{display:none}}
+.page-hero{background:radial-gradient(ellipse 80% 90% at 50% 0%,rgba(10,74,74,.2) 0%,transparent 65%),linear-gradient(180deg,#FDFBF6,var(--bg))}
+/* hero cards: reading time */
+.hero-index a{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.7rem;row-gap:.35rem;align-items:baseline;align-content:start}
+.hero-index b{grid-column:2}
+.hero-index i{display:block;grid-column:2;font-size:.68rem;letter-spacing:.14em}
+.hero-index i::after{content:none}
+@media(max-width:1100px){.hero-index a{grid-template-columns:minmax(0,1fr)}.hero-index b,.hero-index i{grid-column:1}}
+/* hero cards: reading time pinned to the bottom of every card */
+.hero-index a{grid-template-rows:1fr auto;align-content:stretch;align-items:start}
+.hero-index span{grid-row:1;grid-column:1}
+.hero-index b{grid-row:1}
+.hero-index i{grid-row:2;align-self:end;padding-top:.5rem}
+@media(max-width:1100px){.hero-index a{grid-template-rows:auto 1fr auto}.hero-index span{grid-row:1}.hero-index b{grid-row:2}.hero-index i{grid-row:3}}
+main p.names-note{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(1.1rem,1.3vw,1.35rem);line-height:1.5;color:var(--ink3);text-align:center;margin:-.75rem 0 1.75rem}
+/* ﷺ — meaning on hover/tap, plus a key at the start of the Prophet section */
+.saw{position:relative;cursor:help;border-bottom:1px dotted var(--gold);outline:none}
+.saw::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);padding:.45rem .75rem;background:var(--ink);color:#fff;font-family:'Inter',sans-serif;font-style:normal;font-weight:400;font-size:.72rem;letter-spacing:.06em;line-height:1;text-transform:none;white-space:nowrap;border-radius:2px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+.saw:hover::after,.saw:focus::after{opacity:1;transform:translate(-50%,0)}
+.fx .in>*:not(h2),.fx .in .sh-inner>*:not(h2){clip-path:inset(-4rem)!important}
+main p.saw-key{display:flex;align-items:center;gap:.9rem;width:fit-content;max-width:100%;background:#fff;border:1px solid rgba(176,125,42,.35);padding:.7rem 1.1rem;margin:-.5rem 0 1.75rem;font-size:clamp(.92rem,1.05vw,1.08rem);line-height:1.5;color:var(--ink2)}
+main p.saw-key b{font-weight:400;font-size:1.7em;line-height:1;color:var(--teal)}
+
+/* ── pillars sections ── */
+.pillars{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+main p.ref{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:0}
+.hero-index{grid-template-columns:repeat(7,minmax(0,1fr))}
+.hero-index b{font-size:clamp(.95rem,1.1vw,1.25rem)}
+.hero-index a{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;padding:.95rem .9rem}
+.hero-index span{grid-row:1;grid-column:1}.hero-index b{grid-row:2;grid-column:1}.hero-index i{grid-row:3;grid-column:1}
+@media(max-width:1300px){.hero-index{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.hero-index{display:none}}
+/* 04 Īmān — heading settles from above, rule opens from the left; cards rise in turn */
+.fx #iman h2{opacity:0;transform:translateY(-24px)}
+.fx #iman h2::after{width:0}
+.fx #iman>*:not(h2){transform:translateY(16px)}
+.fx #iman.in h2{opacity:1;transform:none}.fx #iman.in h2::after{width:72px}
+/* 05 Pillars — heading slides in from the right; cards stand up one by one */
+.fx #pillars h2{opacity:0;transform:translateX(44px)}
+.fx #pillars h2::after{width:72px;transform:scaleX(0);transform-origin:left}
+.fx #pillars>*:not(h2){transform:translateX(22px)}
+.fx #pillars.in h2{opacity:1;transform:none}.fx #pillars.in h2::after{transform:scaleX(1)}
+.fx #iman .gens>div,.fx #pillars .gens>div{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.fx #iman.in .gens>div,.fx #pillars.in .gens>div{opacity:1;transform:none}
+.fx #iman.in .gens>div:nth-child(1),.fx #pillars.in .gens>div:nth-child(1){transition-delay:0.50s}
+.fx #iman.in .gens>div:nth-child(2),.fx #pillars.in .gens>div:nth-child(2){transition-delay:0.65s}
+.fx #iman.in .gens>div:nth-child(3),.fx #pillars.in .gens>div:nth-child(3){transition-delay:0.80s}
+.fx #iman.in .gens>div:nth-child(4),.fx #pillars.in .gens>div:nth-child(4){transition-delay:0.95s}
+.fx #iman.in .gens>div:nth-child(5),.fx #pillars.in .gens>div:nth-child(5){transition-delay:1.10s}
+.fx #iman.in .gens>div:nth-child(6),.fx #pillars.in .gens>div:nth-child(6){transition-delay:1.25s}
+/* keep slide-in animations and the hidden ﷺ tooltips from widening the page on phones */
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -302,15 +381,24 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
 <header class="page-hero">
   <div class="hero-inner">
     <div class="basmala" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-    <div class="eyebrow">An Introduction</div>
+    <div class="eyebrow">A Brief Introduction to the Religion of</div>
     <h1>Islam</h1>
     <p class="hero-sub">In the name of Allah, the Most Merciful, the Especially Merciful.</p>
     <div class="rule"></div>
   </div>
+  <div class="hero-index" role="navigation" aria-label="On this page">
+    <a href="#allah"><span>01</span><b>Who Is Allah?</b><i>2 min read</i></a>
+    <a href="#prophet"><span>02</span><b>Who Is Prophet Muhammad ﷺ?</b><i>2 min read</i></a>
+    <a href="#quran"><span>03</span><b>The Noble Quran</b><i>1 min read</i></a>
+    <a href="#iman"><span>04</span><b>The Six Pillars of Īmān</b><i>1 min read</i></a>
+    <a href="#pillars"><span>05</span><b>The Five Pillars of Islam</b><i>1 min read</i></a>
+    <a href="#generations"><span>06</span><b>The First Three Generations of Islam</b><i>3 min read</i></a>
+    <a href="#shahadah" class="hi-special"><span>07</span><b>How to become a Muslim</b><i>1 min read</i></a>
+  </div>
 </header>
 
 <nav class="toc-mobile" aria-label="Contents">
-  <a href="#allah">Who Is Allah?</a><a href="#prophet">Who Is Prophet Muhammad ﷺ?</a><a href="#quran">The Noble Quran</a><a href="#generations">The First Three Generations of Islam</a><a href="#shahadah">How to become a Muslim</a>
+  <a href="#allah">Who Is Allah?</a><a href="#prophet">Who Is Prophet Muhammad ﷺ?</a><a href="#quran">The Noble Quran</a><a href="#iman">The Six Pillars of Īmān</a><a href="#pillars">The Five Pillars of Islam</a><a href="#generations">The First Three Generations of Islam</a><a href="#shahadah">How to become a Muslim</a>
 </nav>
 
 <div class="layout">
@@ -320,14 +408,16 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
     <li><a href="#allah"><span>01</span>Who Is Allah?</a></li>
     <li><a href="#prophet"><span>02</span>Who Is Prophet Muhammad ﷺ?</a></li>
     <li><a href="#quran"><span>03</span>The Noble Quran</a></li>
-    <li><a href="#generations"><span>04</span>The First Three Generations of Islam</a></li>
-    <li><a href="#shahadah" class="toc-special"><span>05</span>How to become a Muslim</a></li>
+    <li><a href="#iman"><span>04</span>The Six Pillars of Īmān</a></li>
+    <li><a href="#pillars"><span>05</span>The Five Pillars of Islam</a></li>
+    <li><a href="#generations"><span>06</span>The First Three Generations of Islam</a></li>
+    <li><a href="#shahadah" class="toc-special"><span>07</span>How to become a Muslim</a></li>
   </ol>
 </aside>
 
 <main>
 <section id="allah">
-  <div class="sec-label"><span>01</span> Tawḥīd</div>
+  <div class="sec-label"><span>01</span> Tawḥīd · The Oneness of Allah</div>
   <h2>Who Is <em>Allah?</em></h2>
   <p class="lead">All praise belongs to Allah, the Creator of the heavens and the earth and everything that exists within them. He alone brought creation into existence, sustains it, and governs all affairs.</p>
   <p><strong>Allah is the Arabic name of the one true God</strong>, the Creator and Lord of all creation. The name Allah is also used by Arabic-speaking Christians and Jews when referring to God.</p>
@@ -342,6 +432,7 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
     <div><b>Al-Ḥakīm</b><span>The All-Wise</span></div>
     <div><b>Al-Ghafūr</b><span>The Oft-Forgiving</span></div>
   </div>
+  <p class="names-note">These are just a few of Allah’s Beautiful Names. He has more than 99 Names, some of which He has made known to us and others known only to Him.</p>
   <p>His Names are perfect, and His Attributes are befitting His majesty. We affirm what He has revealed about Himself without likening Him to His creation or denying or distorting His Attributes.</p>
   <p class="says">Allah says:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And to Allah belong the best names, so invoke Him by them.</blockquote><figcaption>Qur’an, 7:180</figcaption></figure>
@@ -354,9 +445,10 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
 
 <section id="prophet">
   <div class="sec-label"><span>02</span> The Final Messenger</div>
-  <h2>Who Is Prophet <em>Muhammad ﷺ?</em></h2>
-  <p class="lead">Prophet Muhammad ﷺ is the Messenger of Allah (the one sent by Allah with His message) and the final prophet sent to mankind. Allah chose him to deliver His revelation, call people to worship Him alone, and guide humanity from darkness to light.</p>
-  <p>Muhammad ﷺ did not bring a message separate from that of the prophets before him. Rather, he came with <strong>the same fundamental message brought by Noah, Abraham, Moses, Jesus, and all the other messengers</strong> (peace be upon them): to worship Allah alone and avoid associating partners with Him. He confirmed the truth of the previous messengers and completed the line of prophethood.</p>
+  <h2>Who Is Prophet <em>Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>?</em></h2>
+  <p class="saw-key"><b>ﷺ</b><span>This Arabic symbol means “Peace be upon him.” It follows the name of Prophet Muhammad throughout this page.</span></p>
+  <p class="lead">Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> is the Messenger of Allah (the one sent by Allah with His message) and the final prophet sent to mankind. Allah chose him to deliver His revelation, call people to worship Him alone, and guide humanity from darkness to light.</p>
+  <p>Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> did not bring a message separate from that of the prophets before him. Rather, he came with <strong>the same fundamental message brought by Noah, Abraham, Moses, Jesus, and all the other messengers</strong> (peace be upon them): to worship Allah alone and avoid associating partners with Him. He confirmed the truth of the previous messengers and completed the line of prophethood.</p>
   <p class="says">Allah says:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And We certainly sent into every nation a messenger, [saying], ‘Worship Allah and avoid false gods.’</blockquote><figcaption>Qur’an, 16:36</figcaption></figure>
   <p class="says">Allah also says:</p>
@@ -365,27 +457,27 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
   <figure class="verse"><span class="verse-mark">“</span><blockquote>Muhammad is not the father of any of your men, but is the Messenger of Allah and the seal of the prophets.</blockquote><figcaption>Qur’an, 33:40</figcaption></figure>
 
   <h3>His Message</h3>
-  <p>The central message of Prophet Muhammad ﷺ was <strong>to worship Allah alone, without associating any partners with Him</strong>, and to obey His commands. He called people away from worshipping idols, created beings, and anything besides Allah, directing them toward the worship of their Creator.</p>
+  <p>The central message of Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> was <strong>to worship Allah alone, without associating any partners with Him</strong>, and to obey His commands. He called people away from worshipping idols, created beings, and anything besides Allah, directing them toward the worship of their Creator.</p>
 
   <h3>His Character</h3>
-  <p>Prophet Muhammad ﷺ was known for his <strong>truthfulness, compassion, humility, patience, and mercy</strong>. He was merciful toward children, kind to the poor, forgiving when able, and honorable in his dealings with others.</p>
+  <p>Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> was known for his <strong>truthfulness, compassion, humility, patience, and mercy</strong>. He was merciful toward children, kind to the poor, forgiving when able, and honorable in his dealings with others.</p>
   <p class="says">Allah says:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And indeed, you are of a great moral character.</blockquote><figcaption>Qur’an, 68:4</figcaption></figure>
   <p class="says">Allah also describes him as:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And We have not sent you except as a mercy to the worlds.</blockquote><figcaption>Qur’an, 21:107</figcaption></figure>
 
   <h3>His Place in Islam</h3>
-  <p>Muslims love, honor, and follow Prophet Muhammad ﷺ. However, <strong>he is not worshipped; worship belongs to Allah alone</strong>. Muhammad ﷺ was Allah’s servant and Messenger, and his teachings are to be followed as part of obedience to Allah.</p>
+  <p>Muslims love, honor, and follow Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>. However, <strong>he is not worshipped; worship belongs to Allah alone</strong>. Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> was Allah’s servant and Messenger, and his teachings are to be followed as part of obedience to Allah.</p>
   <p class="says">Allah says:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>Say, [O Muhammad], ‘If you love Allah, then follow me, [so] Allah will love you and forgive you your sins.’</blockquote><figcaption>Qur’an, 3:31</figcaption></figure>
   <p>His <strong>Sunnah</strong> (his teachings, sayings, actions, and approvals) is an essential source of guidance for Muslims alongside the Qur’an.</p>
 
   <h3>Following His Guidance</h3>
-  <p>We strive to follow Prophet Muhammad ﷺ as he taught, worshipping Allah according to his guidance and holding firmly to his authentic Sunnah.</p>
+  <p>We strive to follow Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> as he taught, worshipping Allah according to his guidance and holding firmly to his authentic Sunnah.</p>
   <p class="says">Allah says:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And whatever the Messenger has given you—take it; and whatever he has forbidden you—refrain from it.</blockquote><figcaption>Qur’an, 59:7</figcaption></figure>
-  <p>To know Prophet Muhammad ﷺ is to know the message he brought, to love him, to honor him, and to follow his guidance—not merely through words, but through belief, worship, character, and everyday life.</p>
-  <div class="nebras-note"><span class="note-tag">At Nebras</span><p>At Nebras, we strive to call people to the teachings of Prophet Muhammad ﷺ upon the Qur’an and authentic Sunnah, as understood by the earliest righteous generations of Islam.</p></div>
+  <p>To know Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> is to know the message he brought, to love him, to honor him, and to follow his guidance—not merely through words, but through belief, worship, character, and everyday life.</p>
+  <div class="nebras-note"><span class="note-tag">At Nebras</span><p>At Nebras, we strive to call people to the teachings of Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> upon the Qur’an and authentic Sunnah, as understood by the earliest righteous generations of Islam.</p></div>
 </section>
 
 <section id="quran">
@@ -399,33 +491,64 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
   <div class="nebras-note"><span class="note-tag">Recommended translation</span><p>From the most reliable and widely distributed translations in the English language is <em>The Noble Quran</em>, translated by Dr. Hilali and Muhsin Khan.</p></div>
 </section>
 
+<section id="iman">
+  <div class="sec-label"><span>04</span> Īmān · The Six Fundamental Beliefs</div>
+  <h2>The Six Pillars <em>of Īmān</em></h2>
+  <p class="lead">Muslims believe in six fundamental matters of faith, as explained by Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> in the famous <a href="https://sunnah.com/nawawi40:2" target="_blank" rel="noopener">Hadith of Jibril (Gabriel)</a>:</p>
+  <div class="gens pillars">
+    <div><span class="gen-num">1</span><h4>Belief in Allah</h4><span class="gen-ar">Allāh</span><p>To believe that Allah exists, is the Creator of everything, and alone deserves to be worshipped.</p></div>
+    <div><span class="gen-num">2</span><h4>Belief in the Angels</h4><span class="gen-ar">Al-Malāʾikah</span><p>To believe in the angels, created by Allah, who carry out His commands.</p></div>
+    <div><span class="gen-num">3</span><h4>Belief in the Revealed Books</h4><span class="gen-ar">Al-Kutub</span><p>To believe in the scriptures revealed by Allah to His Messengers, including the <em>original</em> Torah, Gospel, Psalms, and the final revelation, the Qur’an.</p></div>
+    <div><span class="gen-num">4</span><h4>Belief in the Messengers</h4><span class="gen-ar">Ar-Rusul</span><p>To believe in all the Prophets and Messengers sent by Allah, from the first to the last, Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>.</p></div>
+    <div><span class="gen-num">5</span><h4>Belief in the Last Day</h4><span class="gen-ar">Al-Yawm al-Ākhir</span><p>To believe in the Day of Judgment, when humanity will be resurrected and held accountable for their deeds, ultimately entering Paradise or Hellfire by Allah’s judgment.</p></div>
+    <div><span class="gen-num">6</span><h4>Belief in Divine Decree</h4><span class="gen-ar">Al-Qadar</span><p>To believe that everything occurs by Allah’s knowledge, will, and decree, and that nothing happens outside of His control.</p></div>
+  </div>
+  <p class="says">When Jibril asked him about Īmān, the Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> said:</p>
+  <figure class="verse"><span class="verse-mark">“</span><blockquote>It is to believe in Allah, His angels, His books, His messengers, and the Last Day, and to believe in the divine decree, both the good and the evil thereof.</blockquote><figcaption>Ṣaḥīḥ Muslim, 8a (Hadith of Jibril)</figcaption></figure>
+</section>
+
+<section id="pillars">
+  <div class="sec-label"><span>05</span> Arkān al-Islām · The Acts of Worship</div>
+  <h2>The Five Pillars <em>of Islam</em></h2>
+  <p class="lead">Islam is built upon five essential acts of worship, as taught by Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>:</p>
+  <div class="gens pillars">
+    <div><span class="gen-num">1</span><h4>Shahadah</h4><span class="gen-ar">Declaration of Faith</span><p>To testify that none has the right to be worshipped except Allah and that Muhammad is the Messenger of Allah.</p></div>
+    <div><span class="gen-num">2</span><h4>Salah</h4><span class="gen-ar">Prayer</span><p>To perform the five obligatory daily prayers, worshipping Allah throughout the day.</p></div>
+    <div><span class="gen-num">3</span><h4>Zakah</h4><span class="gen-ar">Obligatory Charity</span><p>To give a prescribed portion of one’s qualifying wealth to eligible recipients, helping those in need and purifying one’s wealth.</p></div>
+    <div><span class="gen-num">4</span><h4>Sawm</h4><span class="gen-ar">Fasting</span><p>To fast during the month of Ramadan, abstaining from food, drink, and other invalidating acts from dawn until sunset.</p></div>
+    <div><span class="gen-num">5</span><h4>Hajj</h4><span class="gen-ar">Pilgrimage</span><p>To perform the pilgrimage to Makkah at least once in a lifetime for those who are physically and financially able.</p></div>
+  </div>
+  <p class="says">The Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> said:</p>
+  <figure class="verse"><span class="verse-mark">“</span><blockquote>Islam is built upon five: testifying that none has the right to be worshipped except Allah and that Muhammad is the Messenger of Allah, establishing the prayer, giving the Zakah, performing Hajj to the House, and fasting in Ramadan.</blockquote><figcaption>Ṣaḥīḥ al-Bukhārī, 8; Ṣaḥīḥ Muslim, 16c</figcaption></figure>
+</section>
+
 <section id="generations">
-  <div class="sec-label"><span>04</span> The Salaf</div>
+  <div class="sec-label"><span>06</span> The Salaf</div>
   <h2>The First Three Generations <em>of Islam</em></h2>
   <p class="lead">Following Islam as it was taught and practiced by the earliest generations.</p>
   <p>The term <strong>Salaf</strong> (those who came before) refers to the righteous early generations of Muslims who learned, practiced, and transmitted Islam from its earliest days. Specifically, it refers to the first three generations of Muslims:</p>
   <div class="gens">
-    <div><span class="gen-num">1</span><h4>The Companions</h4><span class="gen-ar">Ṣaḥābah</span><p>Those who met the Prophet Muhammad ﷺ, believed in him, and died upon Islam.</p></div>
+    <div><span class="gen-num">1</span><h4>The Companions</h4><span class="gen-ar">Ṣaḥābah</span><p>Those who met the Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>, believed in him, and died upon Islam.</p></div>
     <div><span class="gen-num">2</span><h4>The Followers</h4><span class="gen-ar">Tābiʿūn</span><p>Those who learned Islam from the Companions and followed them in faith and practice.</p></div>
     <div><span class="gen-num">3</span><h4>The Followers of the Followers</h4><span class="gen-ar">Atbāʿ al-Tābiʿīn</span><p>Those who learned from the Followers (the Tābiʿūn) and continued to preserve and transmit the teachings of Islam.</p></div>
   </div>
-  <p class="says">The Prophet Muhammad ﷺ specifically praised these generations, saying:</p>
+  <p class="says">The Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> specifically praised these generations, saying:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>The best of people are my generation, then those who follow them, then those who follow them.</blockquote><figcaption>Ṣaḥīḥ al-Bukhārī, 2652; Ṣaḥīḥ Muslim, 2533</figcaption></figure>
 
   <h3>Why do we follow their understanding?</h3>
-  <p>The Companions <strong>learned Islam directly from the Prophet Muhammad ﷺ</strong>. They witnessed how the Qur’an was revealed, learned its meaning from him, observed how he worshipped Allah, and understood his teachings within their original context.</p>
-  <p>Among the Companions were the <strong>Muhājirīn</strong> (those who emigrated from Makkah to Madinah for the sake of their faith) and the <strong>Anṣār</strong> (the Muslims of Madinah who welcomed, supported, and gave refuge to the Prophet ﷺ and those who emigrated with him).</p>
+  <p>The Companions <strong>learned Islam directly from the Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span></strong>. They witnessed how the Qur’an was revealed, learned its meaning from him, observed how he worshipped Allah, and understood his teachings within their original context.</p>
+  <p>Among the Companions were the <strong>Muhājirīn</strong> (those who emigrated from Makkah to Madinah for the sake of their faith) and the <strong>Anṣār</strong> (the Muslims of Madinah who welcomed, supported, and gave refuge to the Prophet <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> and those who emigrated with him).</p>
   <p>The generations that followed learned from the Companions, preserving the religion through knowledge, practice, and teaching.</p>
   <p class="says">Allah praises the earliest Muslims and those who faithfully follow them, saying:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And the first forerunners [in the faith] among the Muhājirīn (emigrants) and the Anṣār (supporters) and those who followed them with good conduct—Allah is pleased with them and they are pleased with Him, and He has prepared for them gardens beneath which rivers flow, wherein they will abide forever. That is the great attainment.</blockquote><figcaption>Qur’an, 9:100</figcaption></figure>
-  <p>Following their understanding does not mean believing that they were infallible (incapable of making mistakes), or that Islam is limited to a particular historical period. Rather, it means recognizing the importance of understanding and practicing Islam as it was taught by the Prophet ﷺ and understood by those who learned directly from him and faithfully carried his teachings forward.</p>
+  <p>Following their understanding does not mean believing that they were infallible (incapable of making mistakes), or that Islam is limited to a particular historical period. Rather, it means recognizing the importance of understanding and practicing Islam as it was taught by the Prophet <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> and understood by those who learned directly from him and faithfully carried his teachings forward.</p>
 
   <h3>What does this mean for us today?</h3>
-  <p>We believe that <strong>the Qur’an</strong> (the revelation of Allah) and <strong>the authentic Sunnah</strong> (the teachings, sayings, actions, and approvals of the Prophet Muhammad ﷺ) are the foundation of Islam, and that they should be understood in light of the understanding and guidance of the earliest generations of Muslims.</p>
-  <p>This means striving to worship Allah as the Prophet ﷺ taught, preserving the teachings of Islam without introducing into the religion what does not belong to it, and returning to the Qur’an and Sunnah whenever disagreements arise.</p>
+  <p>We believe that <strong>the Qur’an</strong> (the revelation of Allah) and <strong>the authentic Sunnah</strong> (the teachings, sayings, actions, and approvals of the Prophet Muhammad <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>) are the foundation of Islam, and that they should be understood in light of the understanding and guidance of the earliest generations of Muslims.</p>
+  <p>This means striving to worship Allah as the Prophet <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span> taught, preserving the teachings of Islam without introducing into the religion what does not belong to it, and returning to the Qur’an and Sunnah whenever disagreements arise.</p>
   <p class="says">Allah says:</p>
   <figure class="verse"><span class="verse-mark">“</span><blockquote>And whoever opposes the Messenger after guidance has become clear to him and follows other than the way of the believers, We will give him what he has chosen and drive him into Hell—and what an evil destination.</blockquote><figcaption>Qur’an, 4:115</figcaption></figure>
-  <p class="pull">Our aim is not to follow people simply because they lived in the past, but to follow the truth they faithfully carried from the Messenger of Allah ﷺ.</p>
+  <p class="pull">Our aim is not to follow people simply because they lived in the past, but to follow the truth they faithfully carried from the Messenger of Allah <span class="saw" tabindex="0" data-tip="Peace be upon him">ﷺ</span>.</p>
   <div class="nebras-note"><span class="note-tag">At Nebras</span><p><strong>This is the approach we strive to follow at Nebras:</strong> holding firmly to the Qur’an and authentic Sunnah, upon the understanding and way of the earliest righteous generations of Islam.</p></div>
 </section>
 </main>
@@ -433,7 +556,7 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
 
 <section id="shahadah" class="shahadah">
   <div class="sh-inner">
-    <div class="sec-label sh-label"><span>05</span> Embracing Islam</div>
+    <div class="sec-label sh-label"><span>07</span> Embracing Islam</div>
     <h2>How to become <em>a Muslim</em></h2>
     <p class="sh-intro">Becoming a Muslim is a very simple, straightforward process. It does not require any special ceremony, ritual or even a mosque. Rather, it begins with sincerely believing in the message of Islam and then declaring the testimony of faith, known as the <strong>Shahadah</strong>.</p>
 
@@ -468,7 +591,7 @@ h2::after{content:"";display:block;height:1px;background:var(--gold);margin-top:
 document.getElementById('nav-menu').addEventListener('click',function(){document.getElementById('nav-links').classList.toggle('open')});
 (function(){
   var links=[].slice.call(document.querySelectorAll('.toc a,.toc-mobile a'));
-  var secs=['allah','prophet','quran','generations','shahadah'].map(function(i){return document.getElementById(i)});
+  var secs=['allah','prophet','quran','iman','pillars','generations','shahadah'].map(function(i){return document.getElementById(i)});
   function spy(){
     var y=window.scrollY+180,cur=secs[0].id;
     secs.forEach(function(s){if(s.getBoundingClientRect().top+window.scrollY<=y)cur=s.id});
@@ -479,7 +602,7 @@ document.getElementById('nav-menu').addEventListener('click',function(){document
 
 (function(){
   if(!('IntersectionObserver' in window))return;
-  var secs=[].slice.call(document.querySelectorAll('#allah,#prophet,#quran,#generations,#shahadah'));
+  var secs=[].slice.call(document.querySelectorAll('#allah,#prophet,#quran,#iman,#pillars,#generations,#shahadah'));
   document.documentElement.classList.add('fx');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -18% 0px',threshold:0});
   secs.forEach(function(s){io.observe(s)});
