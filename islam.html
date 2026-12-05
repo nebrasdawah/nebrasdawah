@@ -341,8 +341,70 @@ main p.ref{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:v
 .fx #iman.in .gens>div:nth-child(4),.fx #pillars.in .gens>div:nth-child(4){transition-delay:0.95s}
 .fx #iman.in .gens>div:nth-child(5),.fx #pillars.in .gens>div:nth-child(5){transition-delay:1.10s}
 .fx #iman.in .gens>div:nth-child(6),.fx #pillars.in .gens>div:nth-child(6){transition-delay:1.25s}
-/* keep slide-in animations and the hidden ﷺ tooltips from widening the page on phones */
+
+/* ── language switcher ── */
+.nav-links{margin-left:auto}
+.lang{position:relative;margin-left:1.5rem}
+.lang-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:0 .7rem;background:none;border:1px solid var(--border);border-radius:2px;color:var(--ink2);font-family:'Inter',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.1em;cursor:pointer;transition:color .2s,border-color .2s}
+.lang-btn:hover,.lang.open .lang-btn{color:var(--teal);border-color:var(--teal)}
+.lang-btn svg{width:18px;height:18px;flex:none}
+.lang-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;min-width:190px;background:var(--white);border:1px solid var(--border);border-top:2px solid var(--gold);box-shadow:0 12px 40px rgba(11,18,21,.12);z-index:310}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:flex;align-items:center;gap:.8rem;width:100%;min-height:48px;padding:0 1.1rem;background:none;border:none;border-bottom:1px solid var(--border2);font-family:'Inter',sans-serif;font-size:.85rem;font-weight:400;color:var(--ink);text-align:left;cursor:pointer}
+.lang-menu button:last-child{border-bottom:none}
+.lang-menu button:hover{background:var(--bg);color:var(--teal)}
+.lang-menu button[aria-current="true"]{background:var(--bg);color:var(--teal);font-weight:500}
+.lang-menu svg{width:27px;height:18px;flex:none;box-shadow:0 0 0 1px var(--border)}
+@media(max-width:900px){.lang{margin-left:auto;margin-right:.5rem}}
+.nav-brand{flex:none;margin-right:1.5rem}
+@media(min-width:901px){
+  .nav-links{--nav-gap:clamp(1rem,2vw,2.5rem);gap:var(--nav-gap)}
+  .nav-links li.nav-islam-wrap:has(> a.nav-islam){margin-right:calc(.75rem - var(--nav-gap))}
+  .nav-links>li>a{white-space:nowrap}
+  .lang{margin-left:clamp(.75rem,1.5vw,1.5rem)}
+}
+/* translated menus are longer: switch to the hamburger menu earlier */
+@media(min-width:901px) and (max-width:1180px){
+  html:not([lang="en"]) .nav{padding:0 1.5rem}
+  html:not([lang="en"]) .nav-menu{display:flex}
+  html:not([lang="en"]) .lang{margin-left:auto;margin-right:.5rem}
+  html:not([lang="en"]) .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;margin:0;background:var(--teal);padding:.5rem 0 1.5rem;max-height:calc(100vh - 64px);overflow-y:auto}
+  html:not([lang="en"]) .nav-links.open{display:flex}
+  html:not([lang="en"]) .nav-links li{margin:0!important}
+  html:not([lang="en"]) .nav-links>li>a{display:flex;align-items:center;width:auto;height:auto;min-height:56px;padding:0 1.75rem;color:#fff;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:none;background:none;justify-content:flex-start}
+  html:not([lang="en"]) .nav-links>li>a.nav-islam,html:not([lang="en"]) .nav-links>li>a.nav-donate{margin:1.25rem 1.5rem 0;justify-content:center;background:var(--gold-vlt);color:var(--ink);border:none}
+  html:not([lang="en"]) .nav-dropdown-arrow{display:none}
+  html:not([lang="en"]) .nav-links .nav-dropdown{position:static;transform:none;opacity:1;visibility:visible;min-width:0;background:none;border:none;box-shadow:none}
+  html:not([lang="en"]) .nav-links .nav-dropdown::before{content:none}
+  html:not([lang="en"]) .nav-links .nav-dropdown a{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.1rem;white-space:normal;color:#fff;font-size:.9rem;font-weight:400;padding:.5rem 1.75rem .5rem 2.75rem;min-height:48px;border-bottom:1px solid rgba(255,255,255,.1);background:none}
+  html:not([lang="en"]) .nav-links .nav-dropdown a:hover{color:var(--gold-vlt);background:none}
+  html:not([lang="en"]) .nav-links .nav-dropdown .dd-label{font-size:.9rem;font-weight:400;color:inherit}
+  html:not([lang="en"]) .nav-links .nav-dropdown .dd-sub{color:rgba(255,255,255,.75);font-size:.75rem}
+}
+</style>
+<style>
+/* hidden ﷺ tooltips must not widen the page */
 html,body{overflow-x:clip}
+.saw::after{display:none;max-width:calc(100vw - 2rem)}
+.saw:hover::after,.saw:focus::after{display:block}
+/* ── language switcher: prominent button ── */
+.lang{position:relative;flex:none}
+.lang-btn{display:inline-flex;align-items:center;gap:.5rem;height:2.5rem;min-height:0;padding:0 .8rem;background:#0A4A4A;border:1px solid #0A4A4A;border-radius:2px;color:#fff;font-family:'Inter',sans-serif;font-size:.74rem;font-weight:500;letter-spacing:.1em;line-height:1;cursor:pointer;box-shadow:0 0 0 2px #F0C060,0 4px 18px rgba(10,74,74,.3);transition:background .2s,transform .2s}
+.lang-btn:hover,.lang.open .lang-btn{background:#128080;border-color:#128080;color:#fff;transform:translateY(-1px)}
+.lang-btn .lang-globe{width:20px;height:20px;flex:none;color:#F0C060}
+.lang-btn .lang-flag{display:block;flex:none;line-height:0}
+.lang-btn .lang-flag svg{display:block;width:24px;height:16px;border-radius:1px}
+.lang-caret{font-size:.5rem;opacity:.8;transition:transform .2s}
+.lang.open .lang-caret{transform:rotate(180deg)}
+.lang-menu{display:none;position:absolute;top:calc(100% + 10px);right:0;min-width:200px;background:#fff;border:1px solid rgba(11,18,21,.1);border-top:3px solid #D4A03E;box-shadow:0 12px 40px rgba(11,18,21,.18);z-index:400}
+.lang.open .lang-menu{display:block}
+.lang-menu button{display:flex;align-items:center;gap:.8rem;width:100%;min-height:50px;padding:0 1.1rem;background:none;border:none;border-bottom:1px solid rgba(11,18,21,.06);font-family:'Inter',sans-serif;font-size:.9rem;font-weight:400;letter-spacing:0;color:#0B1215;text-align:left;cursor:pointer}
+.lang-menu button:last-child{border-bottom:none}
+.lang-menu button:hover{background:#F9F6EF;color:#0A4A4A}
+.lang-menu button[aria-current="true"]{background:#F9F6EF;color:#0A4A4A;font-weight:500;box-shadow:inset 3px 0 0 #D4A03E}
+.lang-menu svg{width:27px;height:18px;flex:none;box-shadow:0 0 0 1px rgba(11,18,21,.12)}
+@media(max-width:900px){.lang{margin-left:auto;margin-right:.35rem}.lang-btn{height:44px;padding:0 .7rem;gap:.45rem}}
+@media(max-width:380px){.lang-btn .lang-globe{display:none}}
 </style>
 </head>
 <body>
@@ -375,6 +437,14 @@ html,body{overflow-x:clip}
       </div>
     </li>
   </ul>
+  <div class="lang" id="lang">
+    <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / Idioma / Ngôn ngữ"><svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9.25"/><path d="M2.75 12h18.5M12 2.75c2.6 2.5 3.9 5.6 3.9 9.25s-1.3 6.75-3.9 9.25c-2.6-2.5-3.9-5.6-3.9-9.25s1.3-6.75 3.9-9.25z"/></svg><span class="lang-flag" id="lang-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234"/><path d="M0 1.85h24M0 4.31h24M0 6.77h24M0 9.23h24M0 11.69h24M0 14.15h24" stroke="#fff" stroke-width="1.23"/><rect width="10" height="8.62" fill="#3C3B6E"/><path d="M1.5 1.6h7M2.5 3.2h5M1.5 4.8h7M2.5 6.4h5" stroke="#fff" stroke-width=".8" stroke-dasharray="0 2" stroke-linecap="round"/></svg></span><span id="lang-cur">EN</span><span class="lang-caret" aria-hidden="true">▼</span></button>
+    <div class="lang-menu" id="lang-menu" role="menu">
+      <button type="button" role="menuitem" data-lang="en" lang="en" aria-current="true"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#B22234"/><path d="M0 1.85h24M0 4.31h24M0 6.77h24M0 9.23h24M0 11.69h24M0 14.15h24" stroke="#fff" stroke-width="1.23"/><rect width="10" height="8.62" fill="#3C3B6E"/><path d="M1.5 1.6h7M2.5 3.2h5M1.5 4.8h7M2.5 6.4h5" stroke="#fff" stroke-width=".8" stroke-dasharray="0 2" stroke-linecap="round"/></svg>English</button>
+      <button type="button" role="menuitem" data-lang="es" lang="es" aria-current="false"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#AA151B"/><rect y="4" width="24" height="8" fill="#F1BF00"/></svg>Español</button>
+      <button type="button" role="menuitem" data-lang="vi" lang="vi" aria-current="false"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#DA251D"/><polygon fill="#FFFF00" points="12,3.2 13.08,6.52 16.56,6.52 13.74,8.57 14.82,11.88 12,9.83 9.18,11.88 10.26,8.57 7.44,6.52 10.92,6.52"/></svg>Tiếng Việt</button>
+    </div>
+  </div>
   <button class="nav-menu" id="nav-menu" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
@@ -610,6 +680,332 @@ document.getElementById('nav-menu').addEventListener('click',function(){document
 })();
 
 document.getElementById('nav-links').addEventListener('click',function(e){if(e.target.closest('a'))this.classList.remove('open')});
+</script>
+<script>
+/* ── language switcher: English / Español / Tiếng Việt ── */
+(function(){
+var LINK='<a href="https://sunnah.com/nawawi40:2" target="_blank" rel="noopener">';
+var SAYS={
+ "Allah says:":{es:"Allah dice:",vi:"Allah phán:"},
+ "Allah also says:":{es:"Allah también dice:",vi:"Allah cũng phán:"},
+ "Allah further says:":{es:"Allah dice además:",vi:"Allah còn phán:"},
+ "Allah also describes him as:":{es:"Allah también lo describe así:",vi:"Allah cũng mô tả Người:"},
+ "When Jibril asked him about Īmān, the Prophet Muhammad {s} said:":{es:"Cuando Yibril le preguntó sobre el Īmān, el Profeta Muhammad {s} dijo:",vi:"Khi Jibril hỏi Người về Īmān, Nabi Muhammad {s} nói:"},
+ "The Prophet Muhammad {s} said:":{es:"El Profeta Muhammad {s} dijo:",vi:"Nabi Muhammad {s} nói:"},
+ "The Prophet Muhammad {s} specifically praised these generations, saying:":{es:"El Profeta Muhammad {s} elogió específicamente a estas generaciones, diciendo:",vi:"Nabi Muhammad {s} đã đặc biệt khen ngợi các thế hệ này, Người nói:"},
+ "Allah praises the earliest Muslims and those who faithfully follow them, saying:":{es:"Allah elogia a los primeros musulmanes y a quienes los siguen fielmente, diciendo:",vi:"Allah khen ngợi những người Muslim đầu tiên và những ai trung thành noi theo họ, Ngài phán:"}
+};
+var NAV={
+ "About":{es:"Acerca de",vi:"Giới thiệu"},
+ "Our Mission":{es:"Nuestra misión",vi:"Sứ mệnh"},
+ "The Team":{es:"El equipo",vi:"Đội ngũ"},
+ "Programs":{es:"Programas",vi:"Chương trình"},
+ "Academy":{es:"Academia",vi:"Học viện"},
+ "Contact":{es:"Contacto",vi:"Liên hệ"},
+ "Learn Islam":{es:"Aprende sobre el Islam",vi:"Tìm hiểu Islam"},
+ "Become a Muslim":{es:"Hazte musulmán",vi:"Trở thành người Muslim"},
+ "Donate":{es:"Donar",vi:"Quyên góp"},
+ "General Fund":{es:"Fondo general",vi:"Quỹ chung"},
+ "Support all programs":{es:"Apoya todos los programas",vi:"Hỗ trợ mọi chương trình"},
+ "'Ilm for the Incarcerated":{es:"'Ilm para los encarcelados",vi:"'Ilm cho người bị giam giữ"},
+ "Prison Da'wah initiative":{es:"Iniciativa de Da'wah en prisiones",vi:"Sáng kiến Da'wah trong trại giam"},
+ "Masjid Muṣḥaf Drive":{es:"Campaña de Muṣḥaf para la mezquita",vi:"Chương trình tặng Muṣḥaf cho Masjid"},
+ "Qur'an copies for a new masjid":{es:"Ejemplares del Corán para una nueva mezquita",vi:"Các bản Qur'an cho một masjid mới"}
+};
+var T={
+es:{
+ code:"ES",tip:"La paz sea con él",quran:"Corán",hj:"Hadiz de Yibril",min:"min de lectura",
+ eyebrow:"Una breve introducción a la religión del",
+ sub:"En el nombre de Allah, el Más Misericordioso, el Especialmente Misericordioso.",
+ toc:"Contenido",home:"← Volver al inicio",
+ titles:["¿Quién es Allah?","¿Quién es el Profeta Muhammad ﷺ?","El Noble Corán","Los seis pilares del Īmān","Los cinco pilares del Islam","Las tres primeras generaciones del Islam","Cómo hacerse musulmán"],
+ labels:["Tawḥīd · La Unicidad de Allah","El Mensajero Final","La Revelación Final","Īmān · Las seis creencias fundamentales","Arkān al-Islām · Los actos de adoración","Los Salaf","Abrazar el Islam"],
+ pillarsAr:["Declaración de fe","Oración","Caridad obligatoria","Ayuno","Peregrinación"],
+ /* Qur'an verses and hadith — keyed by reference. Replace with the wording of your chosen published translation. */
+ verses:{
+  "42:11":`No hay nada semejante a Él, y Él es el que todo lo oye, el que todo lo ve.`,
+  "7:180":`Y a Allah pertenecen los nombres más bellos, así que invóquenlo con ellos.`,
+  "51:56":`Y no he creado a los yinn y a los seres humanos sino para que Me adoren.`,
+  "16:36":`Y ciertamente enviamos a cada nación un mensajero, [diciendo]: ‘Adoren a Allah y eviten los falsos dioses’.`,
+  "42:13":`Él les ha prescrito de la religión lo que encomendó a Noé, y lo que te hemos revelado a ti, [oh, Muhammad], y lo que encomendamos a Abraham, a Moisés y a Jesús: que establezcan la religión y no se dividan en ella.`,
+  "33:40":`Muhammad no es el padre de ninguno de sus hombres, sino el Mensajero de Allah y el sello de los profetas.`,
+  "68:4":`Y ciertamente, tú eres de un carácter moral grandioso.`,
+  "21:107":`Y no te hemos enviado sino como misericordia para los mundos.`,
+  "3:31":`Di, [oh, Muhammad]: ‘Si aman a Allah, síganme, [y] Allah los amará y les perdonará sus pecados’.`,
+  "59:7":`Y lo que el Mensajero les dé, tómenlo; y lo que les prohíba, absténganse de ello.`,
+  "9:100":`Y los primeros precursores [en la fe] de entre los Muhājirīn (emigrados) y los Anṣār (auxiliadores), y quienes los siguieron con buena conducta: Allah está complacido con ellos y ellos están complacidos con Él, y Él les ha preparado jardines bajo los cuales fluyen ríos, en los que morarán eternamente. Ese es el gran triunfo.`,
+  "4:115":`Y quien se oponga al Mensajero después de que la guía se le haya hecho clara y siga un camino distinto al de los creyentes, le daremos lo que ha elegido y lo conduciremos al Infierno; y qué mal destino.`,
+  "jibril":`Es que creas en Allah, en Sus ángeles, en Sus libros, en Sus mensajeros y en el Último Día, y que creas en el decreto divino, tanto en lo bueno como en lo malo.`,
+  "five":`El Islam está construido sobre cinco: atestiguar que nadie tiene derecho a ser adorado excepto Allah y que Muhammad es el Mensajero de Allah, establecer la oración, dar el Zakah, realizar el Hajj a la Casa y ayunar en Ramadán.`,
+  "best":`Los mejores de la gente son los de mi generación, luego los que les siguen, luego los que les siguen.`
+ },
+ sec:{
+  allah:[
+   `¿Quién es <em>Allah?</em>`,
+   `Toda alabanza pertenece a Allah, el Creador de los cielos y de la tierra y de todo lo que existe en ellos. Solo Él dio existencia a la creación, la sustenta y gobierna todos los asuntos.`,
+   `<strong>Allah es el nombre árabe del único Dios verdadero</strong>, el Creador y Señor de toda la creación. El nombre Allah también lo usan los cristianos y judíos de habla árabe cuando se refieren a Dios.`,
+   `En el Islam, creemos que Allah es el Todopoderoso, <strong>el Único que merece ser adorado</strong>. No tiene socios, iguales, rivales ni nada comparable a Él. Él es nuestro Creador y Sustentador, y dependemos completamente de Él. Es perfecto en todo sentido, posee los Nombres y Atributos más bellos y está libre de toda deficiencia.`,
+   `Allah es:`,
+   `El Más Misericordioso`,`El Creador`,`El Todopoderoso`,`El Sabio`,`El Perdonador`,
+   `Estos son solo algunos de los Bellos Nombres de Allah. Él tiene más de 99 Nombres, algunos de los cuales nos ha dado a conocer y otros que solo Él conoce.`,
+   `Sus Nombres son perfectos y Sus Atributos son acordes a Su majestad. Afirmamos lo que Él ha revelado sobre Sí mismo sin asemejarlo a Su creación ni negar o distorsionar Sus Atributos.`,
+   `Allah creó a la humanidad y a los yinn (una creación invisible para los humanos) <strong>con el propósito de que lo adoren solo a Él</strong>. La adoración no se limita a la oración; abarca todo lo que Allah ama y le complace, incluyendo la obediencia, la súplica, la confianza, el amor, el temor y la esperanza cuando se dirigen a Él en adoración.`,
+   `Conocer a Allah es el fundamento de nuestra fe. A medida que aprendemos sobre Sus Nombres, Su grandeza, Su misericordia y Su sabiduría, crecemos en amor por Él, en confianza en Él, en temor de Él, en esperanza en Su misericordia y en nuestro deseo de adorarlo como Él prescribió.`,
+   `Solo Él merece nuestra adoración, y solo a Él es nuestro retorno final.`
+  ],
+  prophet:[
+   `¿Quién es el Profeta <em>Muhammad {s}?</em>`,
+   `<b>ﷺ</b><span>Este símbolo árabe significa «La paz sea con él». Acompaña al nombre del Profeta Muhammad a lo largo de esta página.</span>`,
+   `El Profeta Muhammad {s} es el Mensajero de Allah (el enviado por Allah con Su mensaje) y el último profeta enviado a la humanidad. Allah lo eligió para transmitir Su revelación, llamar a la gente a adorarlo solo a Él y guiar a la humanidad de la oscuridad a la luz.`,
+   `Muhammad {s} no trajo un mensaje distinto al de los profetas anteriores a él. Más bien, vino con <strong>el mismo mensaje fundamental que trajeron Noé, Abraham, Moisés, Jesús y todos los demás mensajeros</strong> (la paz sea con ellos): adorar solo a Allah y evitar asociarle copartícipes. Confirmó la verdad de los mensajeros anteriores y completó la línea de la profecía.`,
+   `Su mensaje`,
+   `El mensaje central del Profeta Muhammad {s} fue <strong>adorar solo a Allah, sin asociarle ningún copartícipe</strong>, y obedecer Sus mandatos. Llamó a la gente a abandonar la adoración de ídolos, de seres creados y de todo lo que no sea Allah, dirigiéndola hacia la adoración de su Creador.`,
+   `Su carácter`,
+   `El Profeta Muhammad {s} era conocido por su <strong>veracidad, compasión, humildad, paciencia y misericordia</strong>. Era misericordioso con los niños, bondadoso con los pobres, indulgente cuando podía serlo y honorable en su trato con los demás.`,
+   `Su lugar en el Islam`,
+   `Los musulmanes aman, honran y siguen al Profeta Muhammad {s}. Sin embargo, <strong>no se le adora; la adoración pertenece solo a Allah</strong>. Muhammad {s} fue siervo y Mensajero de Allah, y sus enseñanzas deben seguirse como parte de la obediencia a Allah.`,
+   `Su <strong>Sunnah</strong> (sus enseñanzas, dichos, acciones y aprobaciones) es una fuente esencial de guía para los musulmanes junto con el Corán.`,
+   `Seguir su guía`,
+   `Nos esforzamos por seguir al Profeta Muhammad {s} tal como él enseñó, adorando a Allah según su guía y aferrándonos firmemente a su Sunnah auténtica.`,
+   `Conocer al Profeta Muhammad {s} es conocer el mensaje que trajo, amarlo, honrarlo y seguir su guía, no solo con palabras, sino con la creencia, la adoración, el carácter y la vida cotidiana.`,
+   `En Nebras`,
+   `En Nebras, nos esforzamos por llamar a la gente a las enseñanzas del Profeta Muhammad {s} sobre el Corán y la Sunnah auténtica, tal como las entendieron las primeras generaciones rectas del Islam.`
+  ],
+  quran:[
+   `El Noble <em>Corán</em>`,
+   `El Corán es la revelación final enviada al último profeta y mensajero, Muhammad (la paz y las bendiciones sean con él), a través del ángel Yibril (Gabriel).`,
+   `Creemos que es <strong>la palabra literal de Dios, preservada en su forma original en lengua árabe</strong>. No ha sido alterado de ninguna manera desde el tiempo del profeta Muhammad (la paz sea con él) hasta ahora.`,
+   `Este noble Libro es el criterio para los musulmanes; contiene el conocimiento de Allah, Su religión, Su creación y el Más Allá. También contiene mandatos y prohibiciones que los musulmanes están obligados a observar.`,
+   `El Corán se transmitió originalmente mediante una tradición oral de recitación y memorización, junto con su preservación escrita. Hoy encontramos <strong>millones de musulmanes que han memorizado el Corán completo; palabra por palabra, letra por letra</strong>, tal como fue revelado al profeta Muhammad (la paz sea con él) por medio del ángel Gabriel (la paz sea con él).`,
+   `Aunque el Corán fue revelado originalmente en lengua árabe, existen traducciones de sus significados en numerosos idiomas, incluido el inglés.`,
+   `Traducción recomendada`,
+   `Entre las traducciones más confiables y difundidas en lengua inglesa está <em>The Noble Quran</em>, traducida por el Dr. Hilali y Muhsin Khan.`
+  ],
+  iman:[
+   `Los seis pilares <em>del Īmān</em>`,
+   `Los musulmanes creen en seis asuntos fundamentales de la fe, tal como los explicó el Profeta Muhammad {s} en el famoso ${LINK}Hadiz de Yibril (Gabriel)</a>:`,
+   `Creer en Allah`,`Creer que Allah existe, que es el Creador de todo y que solo Él merece ser adorado.`,
+   `Creer en los ángeles`,`Creer en los ángeles, creados por Allah, que cumplen Sus órdenes.`,
+   `Creer en los libros revelados`,`Creer en las escrituras reveladas por Allah a Sus Mensajeros, incluyendo la Torá, el Evangelio y los Salmos <em>originales</em>, y la revelación final, el Corán.`,
+   `Creer en los mensajeros`,`Creer en todos los Profetas y Mensajeros enviados por Allah, desde el primero hasta el último, Muhammad {s}.`,
+   `Creer en el Último Día`,`Creer en el Día del Juicio, cuando la humanidad será resucitada y rendirá cuentas por sus obras, para finalmente entrar al Paraíso o al Infierno según el juicio de Allah.`,
+   `Creer en el decreto divino`,`Creer que todo ocurre por el conocimiento, la voluntad y el decreto de Allah, y que nada sucede fuera de Su control.`
+  ],
+  pillars:[
+   `Los cinco pilares <em>del Islam</em>`,
+   `El Islam está construido sobre cinco actos esenciales de adoración, tal como enseñó el Profeta Muhammad {s}:`,
+   `Shahadah`,`Atestiguar que nadie tiene derecho a ser adorado excepto Allah y que Muhammad es el Mensajero de Allah.`,
+   `Salah`,`Realizar las cinco oraciones diarias obligatorias, adorando a Allah a lo largo del día.`,
+   `Zakah`,`Dar una porción prescrita de la riqueza que cumple los requisitos a los beneficiarios que corresponde, ayudando a los necesitados y purificando la propia riqueza.`,
+   `Sawm`,`Ayunar durante el mes de Ramadán, absteniéndose de comida, bebida y otros actos que invalidan el ayuno desde el alba hasta la puesta del sol.`,
+   `Hajj`,`Realizar la peregrinación a La Meca al menos una vez en la vida, para quienes tengan la capacidad física y económica.`
+  ],
+  generations:[
+   `Las tres primeras generaciones <em>del Islam</em>`,
+   `Seguir el Islam tal como lo enseñaron y practicaron las primeras generaciones.`,
+   `El término <strong>Salaf</strong> (los que vinieron antes) se refiere a las primeras generaciones rectas de musulmanes que aprendieron, practicaron y transmitieron el Islam desde sus primeros días. En concreto, se refiere a las tres primeras generaciones de musulmanes:`,
+   `Los Compañeros`,`Quienes conocieron al Profeta Muhammad {s}, creyeron en él y murieron en el Islam.`,
+   `Los Seguidores`,`Quienes aprendieron el Islam de los Compañeros y los siguieron en la fe y en la práctica.`,
+   `Los Seguidores de los Seguidores`,`Quienes aprendieron de los Seguidores (los Tābiʿūn) y continuaron preservando y transmitiendo las enseñanzas del Islam.`,
+   `¿Por qué seguimos su entendimiento?`,
+   `Los Compañeros <strong>aprendieron el Islam directamente del Profeta Muhammad {s}</strong>. Presenciaron cómo se reveló el Corán, aprendieron de él su significado, observaron cómo adoraba a Allah y entendieron sus enseñanzas en su contexto original.`,
+   `Entre los Compañeros estaban los <strong>Muhājirīn</strong> (quienes emigraron de La Meca a Medina por causa de su fe) y los <strong>Anṣār</strong> (los musulmanes de Medina que acogieron, apoyaron y dieron refugio al Profeta {s} y a quienes emigraron con él).`,
+   `Las generaciones siguientes aprendieron de los Compañeros y preservaron la religión mediante el conocimiento, la práctica y la enseñanza.`,
+   `Seguir su entendimiento no significa creer que fueran infalibles (incapaces de cometer errores), ni que el Islam se limite a un período histórico determinado. Más bien, significa reconocer la importancia de entender y practicar el Islam tal como lo enseñó el Profeta {s} y lo entendieron quienes aprendieron directamente de él y transmitieron fielmente sus enseñanzas.`,
+   `¿Qué significa esto para nosotros hoy?`,
+   `Creemos que <strong>el Corán</strong> (la revelación de Allah) y <strong>la Sunnah auténtica</strong> (las enseñanzas, dichos, acciones y aprobaciones del Profeta Muhammad {s}) son el fundamento del Islam, y que deben entenderse a la luz del entendimiento y la guía de las primeras generaciones de musulmanes.`,
+   `Esto significa esforzarse por adorar a Allah como enseñó el Profeta {s}, preservar las enseñanzas del Islam sin introducir en la religión lo que no le pertenece, y volver al Corán y a la Sunnah siempre que surjan desacuerdos.`,
+   `Nuestro objetivo no es seguir a las personas simplemente porque vivieron en el pasado, sino seguir la verdad que transmitieron fielmente del Mensajero de Allah {s}.`,
+   `En Nebras`,
+   `<strong>Este es el camino que nos esforzamos por seguir en Nebras:</strong> aferrarnos firmemente al Corán y a la Sunnah auténtica, sobre el entendimiento y el camino de las primeras generaciones rectas del Islam.`
+  ],
+  shahadah:[
+   `Cómo hacerse <em>musulmán</em>`,
+   `Hacerse musulmán es un proceso muy simple y directo. No requiere ninguna ceremonia especial, ritual ni siquiera una mezquita. Más bien, comienza con creer sinceramente en el mensaje del Islam y luego declarar el testimonio de fe, conocido como la <strong>Shahadah</strong>.`,
+   `La Shahadah`,`En árabe`,`Significado`,
+   `Atestiguo que nadie tiene derecho a ser adorado excepto Allah únicamente, y atestiguo que Muhammad es el Mensajero de Allah.`,
+   `Al creer esto sinceramente en el corazón y declararlo con la lengua, uno habrá entrado en el Islam.`,
+   `¡Póngase en contacto con nosotros!`,
+   `Si está considerando aceptar el Islam, necesita ayuda con su Shahādah (testimonio de fe) o simplemente tiene preguntas sobre el Islam, nos encantaría saber de usted. Siempre será bienvenido a visitarnos en nuestro centro. Si se encuentra fuera de nuestra zona, no se preocupe: con gusto nos comunicaremos con usted por teléfono, mensaje de texto o correo electrónico y le ayudaremos en lo que podamos.`,
+   `Escríbanos`,`Datos de contacto`
+  ]
+ }
+},
+vi:{
+ code:"VI",tip:"Bình an cho Người",quran:"Qur’an",hj:"Hadith của Jibril",min:"phút đọc",
+ eyebrow:"Giới thiệu ngắn gọn về tôn giáo",
+ sub:"Nhân danh Allah, Đấng Rất Mực Độ Lượng, Đấng Rất Mực Khoan Dung.",
+ toc:"Mục lục",home:"← Về trang chủ",
+ titles:["Allah là ai?","Nabi Muhammad ﷺ là ai?","Thiên Kinh Qur’an","Sáu trụ cột của Īmān","Năm trụ cột của Islam","Ba thế hệ đầu tiên của Islam","Cách trở thành người Muslim"],
+ labels:["Tawḥīd · Tính Duy Nhất của Allah","Vị Thiên sứ cuối cùng","Sự mặc khải cuối cùng","Īmān · Sáu điều đức tin căn bản","Arkān al-Islām · Các việc thờ phượng","Các vị Salaf","Gia nhập Islam"],
+ pillarsAr:["Lời tuyên xưng đức tin","Lễ nguyện","Bố thí bắt buộc","Nhịn chay","Hành hương"],
+ /* Qur'an verses and hadith — keyed by reference. Replace with the wording of your chosen published translation. */
+ verses:{
+  "42:11":`Không có bất cứ thứ gì giống Ngài cả, và Ngài là Đấng Hằng Nghe, Đấng Hằng Thấy.`,
+  "7:180":`Và Allah có những tên gọi tốt đẹp nhất, vì vậy hãy cầu nguyện Ngài bằng những tên gọi đó.`,
+  "51:56":`Và TA đã không tạo ra loài jinn và loài người ngoại trừ để chúng thờ phượng TA.`,
+  "16:36":`Và quả thật, TA đã cử đến mỗi cộng đồng một vị Thiên sứ, [với lời truyền]: ‘Hãy thờ phượng Allah và tránh xa tà thần.’`,
+  "42:13":`Ngài đã quy định cho các ngươi tôn giáo mà Ngài đã truyền cho Nuh (Nô-ê), và điều mà TA đã mặc khải cho Ngươi, [hỡi Muhammad], và điều mà TA đã truyền cho Ibrahim (Áp-ra-ham), Musa (Môi-se) và Ysa (Giê-su): rằng hãy thiết lập tôn giáo và chớ chia rẽ trong đó.`,
+  "33:40":`Muhammad không phải là cha của bất cứ ai trong số những người đàn ông của các ngươi, mà là Thiên sứ của Allah và là dấu ấn (cuối cùng) của các vị Nabi.`,
+  "68:4":`Và quả thật, Ngươi có một phẩm chất đạo đức vĩ đại.`,
+  "21:107":`Và TA đã không cử Ngươi đến ngoại trừ như một hồng ân cho muôn loài.`,
+  "3:31":`Hãy nói, [hỡi Muhammad]: ‘Nếu các ngươi yêu thương Allah thì hãy đi theo Ta, Allah sẽ yêu thương các ngươi và tha thứ tội lỗi cho các ngươi.’`,
+  "59:7":`Và bất cứ điều gì Thiên sứ ban cho các ngươi thì hãy nhận lấy; và bất cứ điều gì Người cấm các ngươi thì hãy tránh xa.`,
+  "9:100":`Và những người tiên phong đầu tiên [trong đức tin] trong số những người Muhājirīn (di cư) và những người Anṣār (trợ giúp), cùng những ai đi theo họ một cách tốt đẹp — Allah hài lòng về họ và họ hài lòng về Ngài, và Ngài đã chuẩn bị cho họ những Ngôi Vườn bên dưới có các dòng sông chảy, họ sẽ ở trong đó mãi mãi. Đó là thành tựu vĩ đại.`,
+  "4:115":`Và ai chống đối Thiên sứ sau khi chỉ đạo đã được trình bày rõ ràng cho y và đi theo con đường khác với con đường của những người có đức tin, TA sẽ để mặc y theo điều y đã chọn và đẩy y vào Hỏa Ngục — và đó là một nơi đến tồi tệ.`,
+  "jibril":`Đó là tin nơi Allah, các Thiên thần của Ngài, các Kinh sách của Ngài, các Thiên sứ của Ngài, và Ngày Sau, và tin nơi sự tiền định, cả điều tốt lẫn điều xấu của nó.`,
+  "five":`Islam được xây dựng trên năm điều: chứng nhận rằng không có ai xứng đáng được thờ phượng ngoại trừ Allah và Muhammad là Thiên sứ của Allah, thiết lập lễ nguyện Salah, đóng Zakah, hành hương Hajj đến Ngôi Đền, và nhịn chay tháng Ramadan.`,
+  "best":`Những người tốt nhất là thế hệ của Ta, rồi đến những người kế tiếp họ, rồi đến những người kế tiếp họ.`
+ },
+ sec:{
+  allah:[
+   `Allah <em>là ai?</em>`,
+   `Mọi lời ca ngợi đều thuộc về Allah, Đấng Tạo Hóa các tầng trời, trái đất và vạn vật trong đó. Chỉ một mình Ngài đã tạo ra vạn vật, nuôi dưỡng và cai quản mọi sự việc.`,
+   `<strong>Allah là tên gọi bằng tiếng Ả-rập của Thượng Đế đích thực duy nhất</strong>, Đấng Tạo Hóa và là Chúa của toàn thể vạn vật. Tên gọi Allah cũng được những người Thiên Chúa giáo và Do Thái giáo nói tiếng Ả-rập dùng khi nhắc đến Thượng Đế.`,
+   `Trong Islam, chúng tôi tin rằng Allah là Đấng Toàn Năng, <strong>Đấng duy nhất xứng đáng được thờ phượng</strong>. Ngài không có đối tác, không có ai ngang hàng, không có đối thủ hay bất cứ thứ gì có thể so sánh với Ngài. Ngài là Đấng Tạo Hóa và Đấng Nuôi Dưỡng chúng ta, và chúng ta hoàn toàn lệ thuộc vào Ngài. Ngài hoàn hảo về mọi mặt, mang những Tên gọi và Thuộc tính tốt đẹp nhất, không có bất cứ khiếm khuyết nào.`,
+   `Allah là:`,
+   `Đấng Rất Mực Độ Lượng`,`Đấng Tạo Hóa`,`Đấng Toàn Năng`,`Đấng Sáng Suốt`,`Đấng Hằng Tha Thứ`,
+   `Đây chỉ là một vài trong số những Tên gọi Tốt đẹp của Allah. Ngài có hơn 99 Tên gọi, một số Ngài đã cho chúng ta biết và một số chỉ riêng Ngài biết.`,
+   `Các Tên gọi của Ngài đều hoàn hảo, và các Thuộc tính của Ngài xứng với sự tối cao của Ngài. Chúng tôi khẳng định những gì Ngài đã mặc khải về chính Ngài mà không so sánh Ngài với tạo vật của Ngài, cũng không phủ nhận hay bóp méo các Thuộc tính của Ngài.`,
+   `Allah đã tạo ra loài người và loài jinn (một tạo vật mà con người không nhìn thấy) <strong>với mục đích thờ phượng duy nhất một mình Ngài</strong>. Sự thờ phượng không chỉ giới hạn ở lễ nguyện; nó bao gồm mọi điều Allah yêu thích và hài lòng, như sự vâng lời, cầu xin, phó thác, yêu thương, kính sợ và hy vọng khi hướng về Ngài trong sự thờ phượng.`,
+   `Hiểu biết về Allah là nền tảng đức tin của chúng ta. Khi học hỏi về các Tên gọi của Ngài, sự vĩ đại, lòng thương xót và sự sáng suốt của Ngài, chúng ta càng thêm yêu thương Ngài, phó thác cho Ngài, kính sợ Ngài, hy vọng nơi lòng thương xót của Ngài và mong muốn thờ phượng Ngài đúng như Ngài đã quy định.`,
+   `Chỉ một mình Ngài xứng đáng được chúng ta thờ phượng, và chỉ về với Ngài là nơi trở về cuối cùng của chúng ta.`
+  ],
+  prophet:[
+   `Nabi <em>Muhammad {s}</em> là ai?`,
+   `<b>ﷺ</b><span>Ký hiệu tiếng Ả-rập này có nghĩa là “Bình an cho Người.” Ký hiệu này đi kèm tên của Nabi Muhammad trong suốt trang này.</span>`,
+   `Nabi Muhammad {s} là Thiên sứ của Allah (người được Allah cử đến với thông điệp của Ngài) và là vị Nabi cuối cùng được cử đến cho nhân loại. Allah đã chọn Người để truyền đạt lời mặc khải của Ngài, kêu gọi mọi người thờ phượng duy nhất một mình Ngài, và dẫn dắt nhân loại từ bóng tối ra ánh sáng.`,
+   `Muhammad {s} không mang đến một thông điệp khác với thông điệp của các vị Nabi trước Người. Trái lại, Người đến với <strong>cùng một thông điệp căn bản mà Nuh (Nô-ê), Ibrahim (Áp-ra-ham), Musa (Môi-se), Ysa (Giê-su) và tất cả các vị Thiên sứ khác đã mang đến</strong> (cầu xin bình an cho họ): thờ phượng duy nhất Allah và tránh việc tổ hợp bất cứ ai với Ngài. Người xác nhận sự thật của các vị Thiên sứ trước và hoàn tất dòng sứ mạng Nabi.`,
+   `Thông điệp của Người`,
+   `Thông điệp trọng tâm của Nabi Muhammad {s} là <strong>thờ phượng duy nhất Allah, không tổ hợp bất cứ ai với Ngài</strong>, và tuân theo các mệnh lệnh của Ngài. Người kêu gọi mọi người từ bỏ việc thờ thần tượng, thờ tạo vật và bất cứ thứ gì ngoài Allah, và hướng họ đến việc thờ phượng Đấng Tạo Hóa của họ.`,
+   `Phẩm chất của Người`,
+   `Nabi Muhammad {s} được biết đến với <strong>sự trung thực, lòng trắc ẩn, sự khiêm tốn, kiên nhẫn và nhân từ</strong>. Người nhân từ với trẻ em, tử tế với người nghèo, tha thứ khi có thể và cao quý trong cách đối xử với người khác.`,
+   `Vị trí của Người trong Islam`,
+   `Người Muslim yêu thương, tôn kính và noi theo Nabi Muhammad {s}. Tuy nhiên, <strong>Người không được thờ phượng; sự thờ phượng chỉ thuộc về một mình Allah</strong>. Muhammad {s} là bề tôi và là Thiên sứ của Allah, và việc làm theo lời dạy của Người là một phần của sự vâng lời Allah.`,
+   `<strong>Sunnah</strong> của Người (những lời dạy, lời nói, hành động và sự chấp thuận của Người) là nguồn chỉ dẫn thiết yếu cho người Muslim cùng với Qur’an.`,
+   `Noi theo sự chỉ dẫn của Người`,
+   `Chúng tôi cố gắng noi theo Nabi Muhammad {s} đúng như Người đã dạy, thờ phượng Allah theo sự chỉ dẫn của Người và bám chặt vào Sunnah xác thực của Người.`,
+   `Hiểu biết về Nabi Muhammad {s} là hiểu biết thông điệp Người mang đến, yêu thương Người, tôn kính Người và noi theo sự chỉ dẫn của Người — không chỉ bằng lời nói, mà bằng đức tin, sự thờ phượng, phẩm chất và đời sống hằng ngày.`,
+   `Tại Nebras`,
+   `Tại Nebras, chúng tôi cố gắng kêu gọi mọi người đến với những lời dạy của Nabi Muhammad {s} dựa trên Qur’an và Sunnah xác thực, theo sự hiểu biết của các thế hệ ngoan đạo đầu tiên của Islam.`
+  ],
+  quran:[
+   `Thiên Kinh <em>Qur’an</em>`,
+   `Qur’an là lời mặc khải cuối cùng được ban xuống cho vị Nabi và Thiên sứ cuối cùng, Muhammad (cầu xin bình an và phúc lành cho Người), qua Thiên thần Jibreel (Gabriel).`,
+   `Chúng tôi tin rằng đó là <strong>lời phán nguyên văn của Thượng Đế, được bảo tồn nguyên vẹn bằng tiếng Ả-rập</strong>. Kinh không hề bị thay đổi dưới bất cứ hình thức nào từ thời Nabi Muhammad (cầu xin bình an cho Người) cho đến nay.`,
+   `Quyển Kinh cao quý này là chuẩn mực cho người Muslim, chứa đựng kiến thức về Allah, tôn giáo của Ngài, tạo vật của Ngài và Đời Sau. Kinh cũng chứa đựng những mệnh lệnh và điều cấm mà người Muslim có bổn phận tuân thủ.`,
+   `Qur’an ban đầu được truyền lại qua truyền thống đọc xướng và học thuộc lòng, song song với việc ghi chép lại. Ngày nay có <strong>hàng triệu người Muslim đã thuộc lòng toàn bộ Qur’an; từng chữ, từng mẫu tự</strong>, đúng như Kinh đã được mặc khải cho Nabi Muhammad (cầu xin bình an cho Người) qua Thiên thần Gabriel (cầu xin bình an cho Người).`,
+   `Mặc dù Qur’an được mặc khải bằng tiếng Ả-rập, các bản dịch ý nghĩa của Kinh hiện có bằng nhiều ngôn ngữ, trong đó có tiếng Anh.`,
+   `Bản dịch được đề xuất`,
+   `Một trong những bản dịch tiếng Anh đáng tin cậy và được phổ biến rộng rãi nhất là <em>The Noble Quran</em>, do Tiến sĩ Hilali và Muhsin Khan dịch.`
+  ],
+  iman:[
+   `Sáu trụ cột <em>của Īmān</em>`,
+   `Người Muslim tin vào sáu điều căn bản của đức tin, như Nabi Muhammad {s} đã giải thích trong ${LINK}Hadith của Jibril (Gabriel)</a> nổi tiếng:`,
+   `Tin nơi Allah`,`Tin rằng Allah hiện hữu, là Đấng Tạo Hóa của vạn vật, và chỉ một mình Ngài xứng đáng được thờ phượng.`,
+   `Tin nơi các Thiên thần`,`Tin nơi các Thiên thần, do Allah tạo ra, là những vị thi hành mệnh lệnh của Ngài.`,
+   `Tin nơi các Kinh sách được mặc khải`,`Tin nơi các Kinh sách do Allah mặc khải cho các Thiên sứ của Ngài, bao gồm Kinh Torah, Phúc Âm và Thánh Thi <em>nguyên bản</em>, và lời mặc khải cuối cùng là Qur’an.`,
+   `Tin nơi các Thiên sứ`,`Tin nơi tất cả các vị Nabi và Thiên sứ được Allah cử đến, từ vị đầu tiên đến vị cuối cùng là Muhammad {s}.`,
+   `Tin nơi Ngày Sau`,`Tin nơi Ngày Phán Xét, khi nhân loại sẽ được phục sinh và chịu trách nhiệm về việc làm của mình, để rồi cuối cùng vào Thiên Đàng hoặc Hỏa Ngục theo sự phán xét của Allah.`,
+   `Tin nơi sự Tiền định`,`Tin rằng mọi việc đều xảy ra theo sự hiểu biết, ý muốn và sự định đoạt của Allah, và không có điều gì xảy ra ngoài sự kiểm soát của Ngài.`
+  ],
+  pillars:[
+   `Năm trụ cột <em>của Islam</em>`,
+   `Islam được xây dựng trên năm việc thờ phượng thiết yếu, như Nabi Muhammad {s} đã dạy:`,
+   `Shahadah`,`Chứng nhận rằng không có ai xứng đáng được thờ phượng ngoại trừ Allah và Muhammad là Thiên sứ của Allah.`,
+   `Salah`,`Thực hiện năm lễ nguyện bắt buộc hằng ngày, thờ phượng Allah suốt cả ngày.`,
+   `Zakah`,`Trích một phần quy định từ tài sản đủ điều kiện của mình cho những người đủ tư cách nhận, giúp đỡ người túng thiếu và thanh lọc tài sản của mình.`,
+   `Sawm`,`Nhịn chay trong tháng Ramadan, kiêng ăn, uống và những việc làm hỏng sự nhịn chay từ rạng đông đến khi mặt trời lặn.`,
+   `Hajj`,`Thực hiện cuộc hành hương đến Makkah ít nhất một lần trong đời đối với những ai có đủ khả năng về sức khỏe và tài chính.`
+  ],
+  generations:[
+   `Ba thế hệ đầu tiên <em>của Islam</em>`,
+   `Noi theo Islam đúng như các thế hệ đầu tiên đã dạy và thực hành.`,
+   `Thuật ngữ <strong>Salaf</strong> (những người đi trước) chỉ các thế hệ Muslim ngoan đạo đầu tiên, những người đã học hỏi, thực hành và truyền đạt Islam từ những ngày đầu. Cụ thể, thuật ngữ này chỉ ba thế hệ Muslim đầu tiên:`,
+   `Các vị Bạn đạo`,`Những người đã gặp Nabi Muhammad {s}, tin nơi Người và qua đời trong Islam.`,
+   `Những người Kế tục`,`Những người đã học Islam từ các vị Bạn đạo và noi theo họ trong đức tin và thực hành.`,
+   `Những người Kế tục của những người Kế tục`,`Những người đã học từ những người Kế tục (các Tābiʿūn) và tiếp tục gìn giữ, truyền đạt các giáo lý của Islam.`,
+   `Vì sao chúng tôi noi theo sự hiểu biết của họ?`,
+   `Các vị Bạn đạo <strong>đã học Islam trực tiếp từ Nabi Muhammad {s}</strong>. Họ chứng kiến Qur’an được mặc khải như thế nào, học ý nghĩa của Kinh từ Người, quan sát cách Người thờ phượng Allah và hiểu những lời dạy của Người trong bối cảnh nguyên thủy.`,
+   `Trong số các vị Bạn đạo có những người <strong>Muhājirīn</strong> (những người di cư từ Makkah đến Madinah vì đức tin của mình) và những người <strong>Anṣār</strong> (những người Muslim ở Madinah đã đón tiếp, ủng hộ và che chở Nabi {s} cùng những người di cư với Người).`,
+   `Các thế hệ kế tiếp đã học từ các vị Bạn đạo, gìn giữ tôn giáo qua kiến thức, thực hành và giảng dạy.`,
+   `Noi theo sự hiểu biết của họ không có nghĩa là tin rằng họ không thể sai lầm, hay rằng Islam chỉ giới hạn trong một giai đoạn lịch sử nhất định. Trái lại, điều đó có nghĩa là nhận thức tầm quan trọng của việc hiểu và thực hành Islam đúng như Nabi {s} đã dạy và như những người học trực tiếp từ Người đã hiểu và trung thành truyền lại.`,
+   `Điều này có ý nghĩa gì với chúng ta ngày nay?`,
+   `Chúng tôi tin rằng <strong>Qur’an</strong> (lời mặc khải của Allah) và <strong>Sunnah xác thực</strong> (những lời dạy, lời nói, hành động và sự chấp thuận của Nabi Muhammad {s}) là nền tảng của Islam, và cần được hiểu theo sự hiểu biết và chỉ dẫn của các thế hệ Muslim đầu tiên.`,
+   `Điều này có nghĩa là cố gắng thờ phượng Allah như Nabi {s} đã dạy, gìn giữ các giáo lý của Islam mà không đưa vào tôn giáo những gì không thuộc về nó, và quay về với Qur’an và Sunnah mỗi khi có bất đồng.`,
+   `Mục đích của chúng tôi không phải là noi theo con người chỉ vì họ sống trong quá khứ, mà là noi theo chân lý mà họ đã trung thành truyền lại từ Thiên sứ của Allah {s}.`,
+   `Tại Nebras`,
+   `<strong>Đây là đường lối mà chúng tôi cố gắng noi theo tại Nebras:</strong> bám chặt vào Qur’an và Sunnah xác thực, theo sự hiểu biết và đường lối của các thế hệ ngoan đạo đầu tiên của Islam.`
+  ],
+  shahadah:[
+   `Cách trở thành <em>người Muslim</em>`,
+   `Trở thành người Muslim là một việc rất đơn giản và dễ dàng. Việc này không đòi hỏi bất cứ nghi lễ đặc biệt nào, thậm chí không cần đến thánh đường. Trái lại, nó bắt đầu bằng việc thành tâm tin vào thông điệp của Islam rồi tuyên bố lời chứng nhận đức tin, gọi là <strong>Shahadah</strong>.`,
+   `Shahadah`,`Bằng tiếng Ả-rập`,`Ý nghĩa`,
+   `Tôi chứng nhận rằng không có ai xứng đáng được thờ phượng ngoại trừ một mình Allah, và tôi chứng nhận rằng Muhammad là Thiên sứ của Allah.`,
+   `Bằng việc thành tâm tin điều này trong tim và tuyên bố bằng lời, một người đã gia nhập Islam.`,
+   `Hãy liên hệ với chúng tôi!`,
+   `Nếu bạn đang cân nhắc việc gia nhập Islam, cần hỗ trợ với Shahādah (lời chứng nhận đức tin), hoặc chỉ đơn giản có thắc mắc về Islam, chúng tôi rất mong được nghe từ bạn. Bạn luôn được chào đón đến thăm trung tâm của chúng tôi. Nếu bạn ở ngoài khu vực, đừng lo — chúng tôi sẵn lòng liên lạc với bạn qua điện thoại, tin nhắn hoặc email và giúp đỡ trong khả năng có thể.`,
+   `Gửi email`,`Thông tin liên hệ`
+  ]
+ }
+}};
+
+var SEL='h2,h3,h4,p:not(.says),.names span,.note-tag';
+var SEL_SH='h2,h3,p:not(.sh-translit),.sh-tag,.sh-sub,.sh-btns a';
+var IDS=['allah','prophet','quran','iman','pillars','generations','shahadah'];
+var SAW_RE=/<span class="saw"[^>]*>ﷺ<\/span>/g;
+var htmlOrig=new Map(),textOrig=new Map();
+function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
+function setHTML(el,h){if(!htmlOrig.has(el))htmlOrig.set(el,el.innerHTML);el.innerHTML=h}
+function tnode(el,last){var n=[].filter.call(el.childNodes,function(c){return c.nodeType===3&&c.data.trim()});return last?n[n.length-1]:n[0]}
+function setText(node,s){if(!node)return;if(!textOrig.has(node))textOrig.set(node,node.data);var o=textOrig.get(node);node.data=(/^\s/.test(o)?' ':'')+s+(/\s$/.test(o)?' ':'')}
+function origHTML(el){return htmlOrig.has(el)?htmlOrig.get(el):el.innerHTML}
+function verseKey(cap){var m=cap.match(/\d+:\d+/);if(m)return m[0];if(cap.indexOf('8a')>-1)return 'jibril';if(cap.indexOf('16c')>-1)return 'five';if(cap.indexOf('2652')>-1)return 'best';return null}
+
+function apply(lang){
+  htmlOrig.forEach(function(h,el){el.innerHTML=h});
+  textOrig.forEach(function(t,n){n.data=t});
+  var d=T[lang];
+  document.documentElement.lang=d?lang:'en';
+  document.getElementById('lang-cur').textContent=d?d.code:'EN';
+  all('#lang-menu button').forEach(function(b){if(b.getAttribute('data-lang')===(d?lang:'en'))document.getElementById('lang-flag').innerHTML=b.querySelector('svg').outerHTML});
+  all('#lang-menu button').forEach(function(b){b.setAttribute('aria-current',b.getAttribute('data-lang')===(d?lang:'en'))});
+  if(!d)return;
+  var saw='<span class="saw" tabindex="0" data-tip="'+d.tip+'">ﷺ</span>';
+  function fmt(s){return s.replace(/\{s\}/g,saw)}
+  IDS.forEach(function(id,i){
+    var root=document.getElementById(id),els=all(id==='shahadah'?SEL_SH:SEL,root),arr=d.sec[id];
+    if(els.length!==arr.length)console.warn('i18n: '+id+' has '+els.length+' elements but '+arr.length+' translations');
+    els.forEach(function(el,k){if(arr[k]!=null)setHTML(el,fmt(arr[k]))});
+    setText(tnode(root.querySelector('.sec-label'),true),d.labels[i]);
+  });
+  all('p.says').forEach(function(p){var k=origHTML(p).replace(SAW_RE,'{s}').trim();if(SAYS[k])setHTML(p,fmt(SAYS[k][lang]))});
+  all('figure.verse').forEach(function(f){
+    var cap=f.querySelector('figcaption'),bq=f.querySelector('blockquote'),o=origHTML(cap),k=verseKey(o);
+    if(k&&d.verses[k])setHTML(bq,d.verses[k]);
+    setHTML(cap,o.replace('Qur’an',d.quran).replace('Hadith of Jibril',d.hj));
+  });
+  all('#pillars .gen-ar').forEach(function(el,i){setHTML(el,d.pillarsAr[i])});
+  all('.hero-index b').forEach(function(el,i){setHTML(el,d.titles[i])});
+  all('.hero-index i').forEach(function(el){setHTML(el,parseInt(origHTML(el),10)+' '+d.min)});
+  all('.toc-mobile a').forEach(function(el,i){setHTML(el,d.titles[i])});
+  all('.toc ol a').forEach(function(el,i){setText(tnode(el,true),d.titles[i])});
+  all('.nav-links a,.nav-links .dd-label,.nav-links .dd-sub').forEach(function(el){var n=tnode(el);if(!n)return;var k=(textOrig.has(n)?textOrig.get(n):n.data).trim();if(NAV[k])setText(n,NAV[k][lang])});
+  setHTML(document.querySelector('.eyebrow'),d.eyebrow);
+  setHTML(document.querySelector('.hero-sub'),d.sub);
+  setHTML(document.querySelector('.toc-title'),d.toc);
+  setHTML(document.querySelector('footer a'),d.home);
+}
+
+var wrap=document.getElementById('lang'),btn=document.getElementById('lang-btn');
+btn.addEventListener('click',function(e){e.stopPropagation();btn.setAttribute('aria-expanded',wrap.classList.toggle('open'))});
+document.addEventListener('click',function(){wrap.classList.remove('open');btn.setAttribute('aria-expanded','false')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')wrap.classList.remove('open')});
+all('#lang-menu button').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-lang');try{localStorage.setItem('nebras-lang',l)}catch(e){}apply(l)})});
+var start=(location.search.match(/[?&]lang=(en|es|vi)/)||[])[1];
+if(!start){try{start=localStorage.getItem('nebras-lang')}catch(e){}}
+apply(start&&T[start]?start:'en');
+})();
 </script>
 </body>
 </html>
